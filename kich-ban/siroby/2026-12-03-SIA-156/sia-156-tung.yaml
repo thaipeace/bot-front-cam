@@ -1,0 +1,34 @@
+# SIA-156: Tung bắt Siroby (vui/e7) – bóng rời tay ngay khi bé tung. Bot làm đúng mẫu tungBat (tungBong) qua camera + mắt thật.
+# Bot CHƯA với tay bắt được bóng ảo (chua-ho-tro: bong) → mọi quả rơi "LỠ RỒI!". Đếm "LỠ RỒI!" = số quả đã rời tay (đường tung chạy qua camera thật);
+# lúc bóng rời tay so với tay xem trong video. Phần bắt bóng / cảm giác nhanh – chậm cần người.
+cases:
+  - case: tung-dung-h7
+    mo_ta: Mức Dễ – tung đúng mẫu liên tục 60 giây (sau cổng giơ 2 tay)
+    url: http://localhost:8790/vui/index.html?tro=tung-bat-siroby&muc=0
+    hat: 7
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - dung_yen: 5
+      - goc_thoi_gian: bay_gio
+      - lam: tungBat
+      - nghi: 60
+      - ghi_nhan: { chu: "LỠ RỒI!", toi_da: 1 }
+        nhin_lai: 60
+        ten: co-bong-roi-tay
+  - case: tung-yen-h7
+    mo_ta: Mức Dễ – qua cổng (tung một lần) rồi đứng yên 30 giây – không quả nào bay thêm
+    url: http://localhost:8790/vui/index.html?tro=tung-bat-siroby&muc=0
+    hat: 7
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - dung_yen: 5
+      - lam: tungBat
+        so_lan: 3
+      - dung_yen: 8
+      - goc_thoi_gian: bay_gio
+      - dung_yen: 30
+      - ghi_nhan: { chu: "LỠ RỒI!", toi_da: 1 }
+        nhin_lai: 30
+        ten: dung-yen-khong-tung
