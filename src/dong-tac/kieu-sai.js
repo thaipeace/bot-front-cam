@@ -18,9 +18,10 @@ export const KIEU_SAI = {
 // HIỆU CHỈNH THEO CƠ THỂ BÉ TRAI – mẫu MAU3D dựng cho tỉ lệ robot Siroby / người giả của app; bé trai thật có đầu hẹp hơn so với vai…
 // Mỗi mục: lý do + số đo (cong-cu/soi/khop-app.ts). Áp TRƯỚC biên độ / kiểu sai.
 export const HIEU_CHINH = {
-  // tai lệch / bề ngang vai: nghiêng 28° → 0,09; ×1,75 (49°) → 0,125; app cần ≥ 0,15 (TTN5.co mức Vừa).
-  // → nghiêng đầu ×2,2 (~62°, "tai sang vai" như câu nhắc của app) + vai nghiêng theo nhẹ (~5–6°, dưới ngưỡng lỗi XC-VAI 9°) như người thật
-  xoayCo: P => { const g = P.dau.nghieng || 0; P.dau.nghieng = g * 2.2; P.than.nghieng += g * 0.15; return P; },
+  // XOAY CỔ (10/12/2026): nghiêng đầu ĐÚNG mẫu Siroby của app (28°, trong tầm người thật – GIOI_HAN_CO ở ap-dang.js) + vai nghiêng theo nhẹ (~4°,
+  // dưới ngưỡng lỗi XC-VAI 9°) như người thật. Trước đây phóng đại ×2,2 (~62°, đo trên sân khấu 65° – gần chạm vai, vượt tầm cổ người ~45°) vì app cũ
+  // đo "tai lệch ÷ bề ngang vai ≥ 0,15" mà đầu bé trai hẹp so với vai; từ SIA-099 app đo GÓC đường nối hai tai (TTN5.co 12° mọi mức) nên không cần nữa.
+  xoayCo: P => { P.than.nghieng += (P.dau.nghieng || 0) * 0.15; return P; },
   // app nhắc "NGHIÊNG THÊM" ở mọi lần với mẫu gốc (lần chạy ht2) → thân nghiêng sâu hơn
   // ×1,3 thì app bắt lỗi NL-XOAY "NGỰC NHÌN THẲNG" từ lần thứ 3 (lần chạy ht3) → ×1,15
   nghiengLuon: P => { P.than.nghieng *= 1.15; return P; },
