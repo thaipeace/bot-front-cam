@@ -1,0 +1,19 @@
+url: http://localhost:8791/vui/index.html?tro=ht003-khoi-dong-khop
+case: 8-vua-ca-vai
+mo_ta: "Vừa – nghiêng cả vai theo đầu (sai)"
+buoc:
+  - bam: "Tôi là bố/mẹ"
+
+  - bam: { css: "#nutChoi" }
+  - cho_chu: { chu: "Giơ 2 tay lên", toi_da: 60 }   # chờ màn giới thiệu ẩn hẳn – không thì tu_dong khớp nhầm chip "Xoay cổ" của màn giới thiệu
+  - tu_dong: { den_khi: "XOAY CỔ", toi_da: 150 }
+  - goc_thoi_gian: bay_gio
+  - lam: xoayCo
+    kieu_sai: nghieng_ca_vai
+    den_khi: { chu: "XOAY VAI", toi_da: 90 }
+  - ghi_nhan: { chu: "ĐỔI ĐỘNG TÁC NHÉ!", toi_da: 1 }
+    nhin_lai: 100
+    ten: khong-du-doi-dong-tac
+  - ghi_nhan: { chu: "VAI ĐỨNG YÊN", toi_da: 1 }
+    nhin_lai: 100
+    ten: nhac-vai-dung-yen

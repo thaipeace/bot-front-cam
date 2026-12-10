@@ -12,7 +12,13 @@ const D2R = Math.PI / 180;
 const CACH_CAM = 2.2;   // m – bé trai đứng cách camera ~2,2 m (khung-hinh.js); lùi Δ m thì ảnh nhỏ đi CACH / (CACH + Δ) = 1 / (1 + 0,3·xa) → Δ = 0,3·xa·CACH
 const _qG = new THREE.Quaternion(), _qP = new THREE.Quaternion(), _qI = new THREE.Quaternion(), _q = new THREE.Quaternion();
 const _v = new THREE.Vector3(), _w = new THREE.Vector3();
-const quatEuler = o => new THREE.Quaternion().setFromEuler(new THREE.Euler((o.gap ?? o.gat ?? 0) * D2R, (o.xoay || 0) * D2R, (o.nghieng || 0) * D2R, 'YXZ'));
+// GIỚI HẠN KHỚP CỔ theo người thật (độ, đầu so với thân): bot không bao giờ vượt, dù mẫu / biên độ (tới 1,5) / kiểu sai / hiệu chỉnh cho số lớn hơn.
+// Tầm vận động cổ người bình thường (trẻ em tương tự người lớn): nghiêng tai sang vai ~45°, xoay ~70–80°, cúi ~45–50°, ngửa ~45–60°.
+// Nghiêng lấy 35° – thấp hơn tầm tối đa vì khởi động là động tác nhẹ: người thật nghiêng 16–25° mỗi lần (SIA-099 / SIA-158), mẫu Siroby của app 28°.
+export const GIOI_HAN_CO = { nghieng: 35, xoay: 70, gat: [-40, 45] };   // gat > 0 = cúi (cằm về ngực)
+const kep = (v, a, b) => Math.max(a, Math.min(b, v || 0));
+function gioiHanCo(d){ d.nghieng = kep(d.nghieng, -GIOI_HAN_CO.nghieng, GIOI_HAN_CO.nghieng); d.xoay = kep(d.xoay, -GIOI_HAN_CO.xoay, GIOI_HAN_CO.xoay); d.gat = kep(d.gat, ...GIOI_HAN_CO.gat); }
+const quatEuler = o =>new THREE.Quaternion().setFromEuler(new THREE.Euler((o.gap ?? o.gat ?? 0) * D2R, (o.xoay || 0) * D2R, (o.nghieng || 0) * D2R, 'YXZ'));
 const V = a => new THREE.Vector3(a[0], a[1], a[2]);
 
 /** đặt hướng xương theo toạ độ nhân vật: q (goc-space) */
@@ -27,7 +33,8 @@ export function apDang(nv, P, MAU){
   // App SOI GƯƠNG ảnh camera (vui/10-camera.js: x = 1 − p.x): tay trái của bé hiện bên TRÁI màn – đúng phía tay[0] của mẫu (người giả: điểm 11 = tay[0]).
   // Bé trai đứng quay mặt về camera thì bên trái màn (chưa lật) là tay PHẢI của bé → lật gương dáng một lần ở đây để app thấy đúng tay / chân như mẫu
   // (26/11: JAB bị "TAY TRƯỚC!" 0/3 vì bé đấm tay kia; lật gương → 3/3).
-  P = latGuong(P);
+  P = latGuong(P);   // bản chép sâu – sửa tại chỗ không đụng dáng của nơi gọi
+  gioiHanCo(P.dau);
   const X = nv.X, J = khop(P, MAU.MG, MAU.MAU_KT);
   // 1. về tư thế nghỉ
   for (const [b, q] of nv.nghi) b.quaternion.copy(q);

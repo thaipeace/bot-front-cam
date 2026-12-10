@@ -162,7 +162,7 @@ Kiểu sai có chủ đích và hiệu chỉnh theo cơ thể hiện chỉ có �
 
 | id | Tên app hiện | Kiểu sai / hiệu chỉnh |
 |---|---|---|
-| `xoayCo` | XOAY CỔ | `nghieng_ca_vai`: nghiêng cả vai theo đầu · hiệu chỉnh nghiêng đầu ×2,2 |
+| `xoayCo` | XOAY CỔ | `nghieng_ca_vai`: nghiêng cả vai theo đầu · hiệu chỉnh: vai nghiêng theo nhẹ ~4° (đầu nghiêng đúng mẫu 28°, không phóng đại – xem "Đã biết") |
 | `xoayLung` | XOAY LƯNG TRÊN | `xoay_ca_hong`: xoay cả hông |
 | `xoayTay` | XOAY VÒNG TAY | `vong_nho`: vòng tay nhỏ dang ngang |
 | `nghiengLuon` | NGHIÊNG LƯỜN | hiệu chỉnh nghiêng thân ×1,15 |
@@ -292,7 +292,8 @@ Công cụ lấy danh sách ngay trong trang (`HT_DT`, `MAU3D` là biến toàn 
 
 | Hiện tượng | Ý nghĩa |
 |---|---|
-| ~~XOAY CỔ luôn đếm 0~~ (đã sửa 26/11) | nguyên nhân là bot **lật trái – phải** so với app (app soi gương ảnh camera), không phải độ nghiêng đầu. Sau khi sửa: 9/9 và 10/10 XONG ở vòng 1 HT003 (trước: 0/10 ĐỔI). Hiệu chỉnh nghiêng đầu ×2,2 vẫn giữ, chưa thử bỏ |
+| ~~XOAY CỔ luôn đếm 0~~ (đã sửa 26/11) | nguyên nhân là bot **lật trái – phải** so với app (app soi gương ảnh camera), không phải độ nghiêng đầu. Sau khi sửa: 9/9 và 10/10 XONG ở vòng 1 HT003 (trước: 0/10 ĐỔI). Hiệu chỉnh nghiêng đầu ×2,2 đã bỏ 10/12 (dòng dưới) |
+| Góc cổ của bot (10/12/2026) | bot **không bao giờ** nghiêng / xoay / cúi đầu quá tầm cổ người thật: `GIOI_HAN_CO` ở `src/dong-tac/ap-dang.js` – nghiêng 35°, xoay 70°, cúi 45°, ngửa 40° (đầu so với thân; tầm tối đa người ~45° nghiêng, 70–80° xoay). XOAY CỔ trước đây phóng đại ×2,2 (đầu 65° – gần chạm vai, vô lý với người thật) cho cách đo cũ của app; nay nghiêng đúng mẫu 28° (cả vai ~31° trên ảnh). Mắt của app đọc góc tai của bé trai ≈ 0,65 góc 3D: mẫu 28° → app đọc 18–19° (người thật app đọc 16–25°), 75 % → 12–15°, 60 % → ~10°, 50 % → ~8°. Kiểm lại 8 ca SIA-099 (bản 2.53.12, hạt 7, `ket-qua/2026-12-10-xoay-co-goc-that-h7*`): đúng mẫu Dễ / Vừa / Khó, 75 %, đứng yên, nghiêng cả vai **giống hệt** lần 27/11; riêng "Khó nửa mẫu" 10/10 → 0/10 (lần 27/11 "nửa mẫu" thực ra là 31° do ×2,2 – không phải nửa mẫu) |
 | XOAY VÒNG TAY hay bị "DUỖI THẲNG TAY" | tay thẳng trong 3D; nửa trước vòng tay chĩa vào camera nên trên ảnh trông gập. Người thật có thể cũng bị. Vẫn được đếm |
 | NGHIÊNG LƯỜN thỉnh thoảng "NGỰC NHÌN THẲNG" | đã chỉnh độ nghiêng (×1,15) để cân giữa "NGHIÊNG THÊM" và lỗi này |
 | `xoay_ca_hong` không làm app nhắc "HÔNG ĐỨNG YÊN" | app đếm ít hơn (3/8 so với 7–8/8) nhưng không nhắc. Chưa rõ ngưỡng app hay kiểu sai chưa đủ mạnh |
