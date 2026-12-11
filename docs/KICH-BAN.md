@@ -103,7 +103,7 @@ Bước nào cũng nhận thêm `luc: <giây>`: chờ tới **mốc `goc_thoi_gi
 | (không `so_lan`/`den_khi`) | làm mãi, **không chặn**, tới khi bước khác đổi động tác hoặc `dung_yen` |
 | `toi_da` | giây tối đa cho `den_khi` / `so_lan` (mặc định: `toi_da` của chữ, hoặc độ dài động tác + 10) |
 | `toc_do` | 0.3–2.5 (mặc định 1 = nhịp mẫu của app). Bot tự lệch ±8 % theo hạt như người thật |
-| `bien_do` | 0–1.5: 1 = đúng mẫu · 0.75 = làm nhỏ hơn mẫu · 0 = đứng yên |
+| `bien_do` | 0–1.5: 1 = đúng mẫu · 0.75 = làm nhỏ hơn mẫu · 0 = đứng yên (động tác **ngồi ghế**: 0 = ngồi yên trên ghế ở dáng đầu của mẫu – từ SIA-273; trước đó là đứng dậy) |
 | `ben` | `nguoc` = lật gương (bắt đầu từ bên kia) |
 | `kieu_sai` | làm sai có chủ đích (bảng mục 4) |
 | `giu_giay` | cho động tác GIỮ (kiểu `giu` / `giuDk` / `thoiGian`, vd. `ngoiXomSau`, `dungHac`, `motChanDang`): số giây giữ mỗi lần (mặc định: mức **Khó** của app – giữ lâu hơn vẫn được tính). Có `giu_giay` mà không có `so_lan` = giữ **một** lần rồi thôi (chặn) |
@@ -155,10 +155,10 @@ Bot làm **giống máy chơi của app** (`vui/2b-he-thong.js`, hàm `bot()`): 
 | `giu`, `giuDk`, `thoiGian` (giữ) | vào dáng → giữ đủ giây (+0,6 s) → về đứng, thả 0,8 s → giữ lần sau. Giây giữ mặc định = mức Khó của app (`giayMuc[2]` hoặc `giay × 1,2`); đổi bằng `giu_giay` |
 | mẫu nhấc cả hai chân (bật, nhảy sao, nhảy thỏ…) | cả người rời sàn đúng độ cao của mẫu |
 | mẫu có `xa` (đi lùi, lùi nhanh, bước tới) | cả người lùi xa / tới gần camera theo cùng tỉ lệ ảnh như người giả của app |
-| **ngồi ghế** (`HT_DT.ngoi`: `coVom`, `xoeNgon`, `anNgonCai`, `nghiengCoChanNgoi`) | mẫu ngồi của app; ghế hiện dưới hông (mặt ghế ngay dưới khớp hông theo dáng mẫu, bàn chân trên sàn). Cổng vào: **đứng** (app đòi "Đứng thẳng lên") – từ lượt đầu thì ngồi chờ trên ghế giữa các lượt. `thoBung` (thở, chốt HT079) dùng mẫu đứng `thoTay` như mọi bài – bot đứng lên thở |
+| **ngồi ghế** (`HT_DT.ngoi`: `coVom`, `xoeNgon`, `anNgonCai`, `nghiengCoChanNgoi`) | mẫu ngồi của app; ghế hiện dưới hông (mặt ghế ngay dưới khớp hông theo dáng mẫu, bàn chân trên sàn). Cổng vào: **đứng** (app đòi "Đứng thẳng lên") – từ lượt đầu thì ngồi chờ trên ghế giữa các lượt. `thoBung` (thở, chốt HT079) dùng mẫu đứng `thoTay` như mọi bài – bot đứng lên thở. `bien_do: 0` = **ngồi yên trên ghế** ở dáng ngồi đầu của mẫu (từ SIA-273, 11/12/2026 – trước đó biên độ 0 của động tác ngồi là dáng ĐỨNG: ca "ngồi im" 27/11 thực ra là bé trai đứng dậy) |
 | **bài sàn** (mẫu MAU3D `san`: nằm ngửa / sấp / nghiêng, quỳ, bốn điểm, plank, chống đẩy, tựa tường, đứng nhìn ngang) | camera nghiêng; vị trí khớp dựng bằng `sanKhop` **của app** với **tỉ lệ cơ thể bé trai** (app tự cân bằng điểm chạm – tay và mũi chân cùng chạm sàn), rồi đặt xương theo hướng từng đoạn như Siroby 3D của app. Chi phía xa máy bị thân **che thật**. Đồ vật đỡ như app vẽ: ghế / bục dưới điểm chạm có độ cao, hộp neo, **tường** trước bàn tay (`tuong`). Cổng vào: **quỳ (hoặc đứng nghiêng) giơ tay qua đầu** như máy chơi của app; giữa các lượt: dáng nghỉ `nghi` của thẻ (`namNgua`, `quyNgoi`, `bon`, `dung`). `bien_do: 0` = nằm / giữ im ở dáng đầu của động tác. Kiểu sai / `ben` chưa áp cho bài sàn |
 
-Kiểu sai có chủ đích và hiệu chỉnh theo cơ thể hiện chỉ có ở HT003:
+Kiểu sai có chủ đích và hiệu chỉnh theo cơ thể (HT003, riêng `coVom` ở HT079):
 
 | id | Tên app hiện | Kiểu sai / hiệu chỉnh |
 |---|---|---|
@@ -166,6 +166,7 @@ Kiểu sai có chủ đích và hiệu chỉnh theo cơ thể hiện chỉ có �
 | `xoayLung` | XOAY LƯNG TRÊN | `xoay_ca_hong`: xoay cả hông |
 | `xoayTay` | XOAY VÒNG TAY | `vong_nho`: vòng tay nhỏ dang ngang |
 | `nghiengLuon` | NGHIÊNG LƯỜN | hiệu chỉnh nghiêng thân ×1,15 |
+| `coVom` | CO VÒM BÀN CHÂN | hiệu chỉnh (SIA-273): gót + ngón đặt phẳng, cổ chân và gối đứng yên, chỉ mũi chân lệch vào trong 12° quanh cổ chân theo đúng nhịp mẫu (kéo vào – giữ 3 giây – thả). Mẫu app trên bàn chân cứng của bé trai thành kiễng gót khi ngồi – mắt app không thấy (xem "Đã biết") |
 
 Muốn làm sai mà chưa có kiểu sai: dùng `bien_do` (0 = đứng im, 0,5–0,75 = làm nhỏ) hoặc `toc_do`.
 
@@ -207,9 +208,21 @@ Bản dựng 2.51.2 `dev` 6ba2dfda (`dist/_bot`), mức Dễ, nền `phong`, h�
 | `xoeNgon` XÒE NGÓN CHÂN | đủ mọi lượt (3/3, 5/5, 5/5, 4/4, 4/4) | 0 | 4/6 → 6/6, 4/4 ×2 | đủ mọi lượt | |
 | `nghiengCoChanNgoi` NGHIÊNG CỔ CHÂN (ngồi) | 5/5, 5/5 | 0 | 5/5, 5/5 | 5/5, 5/5 | |
 | `anNgonCai` ẤN NGÓN CHÂN CÁI | 0/4, 0/2 | 0 | 1/4, 0 | 4/4, 2/2 | chập chờn – cử động mũi chân sát ngưỡng |
-| `coVom` CO VÒM BÀN CHÂN | **0 mọi lượt** | 0 | 0 | 0 | **nghi app**: mẫu co vòm nhìn thẳng chỉ làm mũi chân – cổ chân dịch ~0,02–0,03 thân, ngưỡng "có cử động" 0,06 → làm đúng mẫu không bao giờ được đếm |
+| `coVom` CO VÒM BÀN CHÂN | **0 mọi lượt** | 0 | 0 | 0 | ~~nghi app~~ → **lỗi bot** (SIA-273): mẫu app trên bàn chân bé trai thành kiễng gót, mũi chân – cổ chân chỉ dịch ~0,02–0,03 thân (người thật 0,06–0,13). Đã sửa – kết quả mới ở mục "Co vòm – SIA-273" ngay dưới |
 
 Ảnh: hông chạm mặt ghế, hai bàn chân trên sàn, không xuyên ghế; ghế văn phòng (tay vịn, trụ, chân sao che một phần chân); bàn thấp che bàn chân + cổ chân, cẳng chân vẫn thấy. Cổng vào: bé ĐỨNG (app đòi "Đứng thẳng lên"), từ lượt đầu ngồi chờ trên ghế. `thoBung` (chốt) bot đứng lên thở theo mẫu đứng.
+
+**Co vòm – SIA-273 (11/12/2026)** – bản dựng siroby-app `dev` c62ede39 (2.53.9, `dist/_bot`), mức Dễ, nền `phong`, hạt 7 / 11 / 23. Kịch bản `kich-ban/siroby/2026-12-11-SIA-273/ht079.yaml`; kết quả `ket-qua/2026-12-11-SIA-273/`. Người: phát lại `~/siroby-hieu-chuan/nguoi-sia-110` trên cùng bản dựng (máy Thái).
+
+| Ca | Bot trước sửa (h7) | Bot sau sửa (h7 · h11 · h23) | Người (ghi · phát lại) |
+|---|---|---|---|
+| Ghế đẩu, làm đúng | 0 mọi lượt | **XONG mọi lượt** ở cả 3 hạt (6/6, 4/4, 3/3, 2/2) | b8 máy thấp: 6/6 XONG · 6/6 XONG; b1 máy ngang ngực: 1/4 · 4/5 (video hết giữa lượt) |
+| Ngồi im (`bien_do: 0`) | – | 0 mọi lượt ở cả 3 hạt | b9 máy thấp: 1/4 · 3/5 – người ngồi im vẫn cựa (cúi, ngồi lại) → app lọt |
+| Ghế văn phòng | – | XONG mọi lượt (h23: một lượt bắt đầu khi vòng còn 17 giây → 2/4 hết vòng, vòng sau 3/3 XONG; trong lượt đó hụt 1 nhịp) | – |
+| Bàn thấp che bàn chân | – | 0 mọi lượt | _b1 làm đúng: 2/5 · 1/5 |
+| Bàn che + ngồi im | – | 0 mọi lượt ở cả 3 hạt | – |
+
+Số app dùng để quyết "có cử động" (`cong-cu/soi/co-vom.ts`, cửa sổ 4,6 giây, thấp / giữa / cao): bot trước sửa 0,019 / 0,024 / 0,032 · bot sau sửa 0,086 / 0,092 / 0,094 (75 %: 0,061–0,070; 50 %: 0,031–0,037 – không được đếm) · ngồi im 0,009–0,014 · người b8 0,058 / 0,087 / 0,127; cổ chân – hông của bot ≤ 0,03 (app bỏ nhịp khi ≥ 0,15). Bàn che: bot làm đúng 0,015 / 0,024 / 0,039, ngồi im 0,040 / 0,053 / 0,066 (điểm chân mắt đoán rung khi bàn chân bị che) – nhưng cả buổi app vẫn 0 lần ở cả 3 hạt.
 
 **Bài sàn / camera nghiêng (máy 0,6 m nhìn ngang, cách 2,6 m)** – lượt LÀM QUEN chỉ ~10 giây; ca "vòng 1" chạy tới hết vòng 1 (60 giây)
 
@@ -296,6 +309,9 @@ Công cụ lấy danh sách ngay trong trang (`HT_DT`, `MAU3D` là biến toàn 
 | Góc cổ của bot (10/12/2026) | bot **không bao giờ** nghiêng / xoay / cúi đầu quá tầm cổ người thật: `GIOI_HAN_CO` ở `src/dong-tac/ap-dang.js` – nghiêng 35°, xoay 70°, cúi 45°, ngửa 40° (đầu so với thân; tầm tối đa người ~45° nghiêng, 70–80° xoay). XOAY CỔ trước đây phóng đại ×2,2 (đầu 65° – gần chạm vai, vô lý với người thật) cho cách đo cũ của app; nay nghiêng đúng mẫu 28° (cả vai ~31° trên ảnh). Mắt của app đọc góc tai của bé trai ≈ 0,65 góc 3D: mẫu 28° → app đọc 18–19° (người thật app đọc 16–25°), 75 % → 12–15°, 60 % → ~10°, 50 % → ~8°. Kiểm lại 8 ca SIA-099 (bản 2.53.12, hạt 7, `ket-qua/2026-12-10-xoay-co-goc-that-h7*`): đúng mẫu Dễ / Vừa / Khó, 75 %, đứng yên, nghiêng cả vai **giống hệt** lần 27/11; riêng "Khó nửa mẫu" 10/10 → 0/10 (lần 27/11 "nửa mẫu" thực ra là 31° do ×2,2 – không phải nửa mẫu) |
 | XOAY VÒNG TAY hay bị "DUỖI THẲNG TAY" | tay thẳng trong 3D; nửa trước vòng tay chĩa vào camera nên trên ảnh trông gập. Người thật có thể cũng bị. Vẫn được đếm |
 | NGHIÊNG LƯỜN thỉnh thoảng "NGỰC NHÌN THẲNG" | đã chỉnh độ nghiêng (×1,15) để cân giữa "NGHIÊNG THÊM" và lỗi này |
+| ~~CO VÒM luôn đếm 0~~ (sửa SIA-273, 11/12) | **lỗi bot**, không phải app: mẫu co vòm của app (`gat` 24°, bàn chân kéo vào) trên bàn chân cứng của bé trai thành **kiễng gót khi ngồi** – cổ chân nhấc 3,6 cm, cả người nhấc khỏi ghế, mắt app gần như không thấy mũi chân đổi so với cổ chân (0,02–0,03 thân, người 0,06–0,13). Nay hiệu chỉnh `HIEU_CHINH.coVom`: gót + ngón phẳng, chỉ bàn chân xoay quanh cổ chân (`xoayBan` −12°, trường riêng của bot trong `khop()`), cổ chân và gối đứng yên. Đã thử: xoay cả chân −12° → cổ chân – hông 0,11 (sát ngưỡng 0,15), −20° → 0,23 (app bỏ nhịp); `xoayBan` −18° → 0,126, to hơn người. Dò lại khi app đổi mẫu: `npx tsx cong-cu/soi/co-vom.ts --phuc-vu <dist/_bot/app> --hc '{"xoayBan":-12}'` |
+| Co vòm – bot ngồi im luôn 0, người ngồi im lọt 1–3 lần / lượt | bot ngồi **im tuyệt đối**; người "ngồi im" vẫn cúi, ngồi lại, đưa tay lên đầu → app lọt (phát lại b9). Bot **không thay được** chiều này – đếm nhầm khi người cựa quậy cần video người |
+| Co vòm – bàn che bàn chân: app không đếm | mép bàn che cả bàn chân + cổ chân, mắt app đoán điểm chân → không thấy co vòm (người _b1 làm đúng cũng chỉ 1–2/5). Không phải lỗi bot / app – lời hướng dẫn HT079 bảo đặt chân trên sàn trước camera |
 | `xoay_ca_hong` không làm app nhắc "HÔNG ĐỨNG YÊN" | app đếm ít hơn (3/8 so với 7–8/8) nhưng không nhắc. Chưa rõ ngưỡng app hay kiểu sai chưa đủ mạnh |
 
 ## 6. Kết quả

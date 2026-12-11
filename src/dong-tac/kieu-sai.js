@@ -26,4 +26,27 @@ export const HIEU_CHINH = {
   // ×1,3 thì app bắt lỗi NL-XOAY "NGỰC NHÌN THẲNG" từ lần thứ 3 (lần chạy ht3) → ×1,15
   nghiengLuon: P => { P.than.nghieng *= 1.15; return P; },
   // (thử 21/11: chếch tay ra ngoài ở nửa trước để bớt "DUỖI THẲNG TAY" → app mất vòng, 0/3 "NÂNG KHUỶU LÊN" – bỏ; giữ mẫu gốc: được đếm, báo TAY-CO)
+  // CO VÒM BÀN CHÂN (SIA-273, 11/12/2026). Mẫu app (vui/2f-dong-tac-9.js, đặt phẳng: gat 0, z 0.25, xoay 8 → giữ: gat 24, z 0.18) trên bé trai thành
+  // KIỄNG GÓT khi ngồi: bàn chân cứng gập 24° quanh cổ chân, ngón giữ trên sàn → cổ chân lên 3,6 cm, cả người nhấc khỏi ghế; mắt app gần như không thấy:
+  // mũi – cổ chân chỉ 0,019 – 0,032 thân (ngồi im 0,010 – 0,016) < dongNguong 0,05 → làm đúng mẫu 0 mọi lượt (SIA-177).
+  // Người thật co vòm: gót + ngón trên sàn, vòm nâng, bàn chân ngắn lại – camera thấy mũi chân lệch so với cổ chân. Đo cùng cách app (cong-cu/soi/co-vom.ts,
+  // dev c62ede39): người SIA-110 b8 (đúng, máy thấp) tổng dọc + ngang 0,058 / 0,087 / 0,127 (thấp / giữa / cao) · b9 ngồi im phần lớn ≤ 0,046.
+  // Bàn chân bé trai là một khối cứng (không cong vòm được) → bot làm co vòm bằng cái camera thấy: gót và ngón đặt phẳng (gat 0, không kiễng, không nhấc
+  // người), cổ chân + gối đứng yên (z, xoay giữ như dáng đặt phẳng), chỉ MŨI CHÂN lệch vào trong 12° quanh cổ chân (xoayBan) theo đúng nhịp mẫu
+  // (kéo vào – giữ ba giây – thả). Đo: tổng 0,085 / 0,092 / 0,095 · cổ chân – hông 0,03 · ngồi im 0,010 – 0,015.
+  // Đã thử: xoay cả chân (xoay −12°, gối xoay theo) tổng 0,086 nhưng cổ chân – hông 0,11 (gần ngưỡng chặn dongCoChan 0,15), −20° thì 0,23 → app chặn
+  // · xoayBan −18° tổng 0,126 (to hơn người). App đổi mẫu co vòm (trích lại) → đo lại bằng cong-cu/soi/co-vom.ts.
+  coVom: P => coVom(P, globalThis.__CO_VOM || CO_VOM),
 };
+
+// tham số co vòm (globalThis.__CO_VOM: chỉ cong-cu/soi/co-vom.ts --hc đặt, để dò lại khi app đổi mẫu)
+const CO_VOM = { xoayBan: -12 };
+const MAU_CO_VOM = { gat: 24, z0: 0.25, xoay: 8 };   // mẫu app: gat lúc giữ · z và xoay lúc đặt phẳng
+function coVom(P, k){
+  for (const c of P.chan){
+    const u = Math.max(0, Math.min(1, (c.gat || 0) / MAU_CO_VOM.gat));   // tiến độ theo mẫu: 0 = đặt phẳng, 1 = đang giữ (đúng nhịp kéo – giữ – thả)
+    c.gat = 0; c.z = MAU_CO_VOM.z0; c.xoay = MAU_CO_VOM.xoay;
+    c.xoayBan = MAU_CO_VOM.xoay + k.xoayBan * u;
+  }
+  return P;
+}

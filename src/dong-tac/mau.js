@@ -64,7 +64,8 @@ export function khop(P, MG, KT){
     J.tay.push({ vai, khuyu, co });
     const c = P.chan[i], hang = tg([s * MG.hongX, 0, 0], MH), xo = s * c.xoay * D2R;
     const [goi, coC] = ik(hang, [c.x * MG.sx, c.nhac * MG.sl, c.z * MG.sl], MG.th, MG.sh, [Math.sin(xo) + s * 0.12, 0.05, Math.cos(xo)]);
-    const MB = quay(c.gat, xo / D2R, 0);
+    // xoayBan (chỉ của bot – mẫu app không có): xoay RIÊNG bàn chân quanh cổ chân, gối vẫn theo xoay – hiệu chỉnh co vòm (kieu-sai.js HIEU_CHINH.coVom)
+    const MB = quay(c.gat, c.xoayBan !== undefined ? s * c.xoayBan : xo / D2R, 0);
     J.chan.push({ hang, goi, co: coC, mui: cong(coC, apM(MB, [0, -0.16, 0.3])), got: cong(coC, apM(MB, [0, -0.08, -0.12])) });
   }
   J.MD = nhanM(MT, quay(P.dau.gat, P.dau.xoay, P.dau.nghieng || 0));

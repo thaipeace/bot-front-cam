@@ -87,7 +87,10 @@ export function taoThuVien(MAU, { hat = 7 } = {}){
     const soLan = o.soLan ?? (giu && o.giuGiay ? 1 : null);
     const doDai = chuanBi + (soLan ? soLan * moiLan / toc : Infinity);
     hoa = { tu: sao(cuoi), t0: t };
-    hien = { o, dt, k, chu, toc, doDai, t0: t, bienDo: o.bienDo ?? 1, sai, lap: true, moiLan, chuanBi, san: !!m.san, mm: m.san ? { k } : null };
+    // biên độ < 1: nội suy giữa DÁNG GỐC và dáng mẫu – gốc = dáng đứng; động tác NGỒI (HT_DT.ngoi): dáng ngồi đầu của mẫu (trước SIA-273 là dáng đứng →
+    // co vòm 75 % thành nửa đứng nửa ngồi). Gốc cũng qua hiệu chỉnh theo cơ thể (trường riêng của hiệu chỉnh – vd. xoayBan – có ở cả hai đầu nội suy).
+    let goc = sao(dt.ngoi ? k[0][1] : DUNG); if (HIEU_CHINH[o.dongTac]) goc = HIEU_CHINH[o.dongTac](goc);
+    hien = { o, dt, k, chu, toc, doDai, t0: t, bienDo: o.bienDo ?? 1, goc, sai, lap: true, moiLan, chuanBi, san: !!m.san, mm: m.san ? { k } : null };
     return { dongTac: o.dongTac, mau: tenMau, giayMoiLan: +(moiLan / toc).toFixed(2), doDai: isFinite(doDai) ? +doDai.toFixed(1) : 'đến khi dừng' };
   }
 
@@ -103,7 +106,7 @@ export function taoThuVien(MAU, { hat = 7 } = {}){
       else {
       P = dangTai(hien.k, tc);
       if (HIEU_CHINH[hien.o.dongTac]) P = HIEU_CHINH[hien.o.dongTac](P);
-      if (hien.bienDo !== 1) P = noi(DUNG, P, hien.bienDo);          // biên độ: giữa dáng đứng và dáng mẫu
+      if (hien.bienDo !== 1) P = noi(hien.goc, P, hien.bienDo);      // biên độ: giữa dáng gốc (đứng / ngồi đầu mẫu) và dáng mẫu
       if (hien.sai && hien.sai.sua) P = hien.sai.sua(P);
       if (hien.o.ben === 'nguoc') P = latGuong(P);
       }
