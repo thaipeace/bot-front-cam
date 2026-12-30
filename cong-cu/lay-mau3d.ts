@@ -9,6 +9,7 @@
 //   npx tsx cong-cu/lay-mau3d.ts --phuc-vu <siroby-app>/dist/_bot/app          mọi động tác
 //   npx tsx cong-cu/lay-mau3d.ts --phuc-vu … --dong-tac squat,jab              chỉ vài động tác (ghi đè vào tệp nhóm của chúng, giữ các động tác khác)
 //   [--url http://localhost:8790/vui/index.html?tro=…] [--ra src/dong-tac/mau]
+// Tệp có "tuDung": true (src/dong-tac/mau/tu-dung.json – động tác app không có mẫu 3D, bot tự dựng bằng cong-cu/dung-tu-dung.mjs) được GIỮ NGUYÊN.
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -79,6 +80,7 @@ try {
   const cu: Record<string, any> = {};
   for (const f of fs.readdirSync(RA).filter(f => f.endsWith('.json'))) {
     const d = JSON.parse(fs.readFileSync(path.join(RA, f), 'utf8'));
+    if (d.tuDung) { console.log(`${f.padEnd(16)} giữ nguyên – động tác bot tự dựng (cong-cu/dung-tu-dung.mjs): ${Object.keys(d.dongTac ?? {}).join(', ')}`); continue; }
     if (CHON) for (const [id, x] of Object.entries<any>(d.dongTac ?? {})) if (!du.dongTac[id]) cu[id] = { x, m: d.mau[x.mau], f: f.replace(/\.json$/, '') };
     fs.rmSync(path.join(RA, f));
   }

@@ -1,0 +1,195 @@
+# SIA-385 (30/12/2026) – bot đập bóng một tay (dapBong, tu-dung.json) cho lượt DẪN BÓNG của bóng rổ (vui/a4-bong-ro.js).
+# Bản dựng: siroby-app dev 2ae2c322 – SIROBY_DIST=dist/_bot (worktree .claude/worktrees/sia-385); cúi sát cổ chân chạy thêm trên bản trước SIA-374
+# (cef01d98 đảo ngược, dist/_bot_cu – tệp lam-quen-cu.yaml). Kết quả lượt đọc bằng sự kiện trò "§ …" (src/chay/mat.ts): "§ lan dan 1" = lượt dẫn bóng
+# được tính, kỹ thuật chuẩn · "§ lan dan 0" = tính nhưng KHÔNG chuẩn · "§ loi TRUOT-CAO" = app tính lỗi gối thẳng · "§ giup dan" = Robo giúp (bé không làm).
+# Lượt làm quen: 3 lần đập ở mọi mức. Vòng 1: dẫn bóng CH.dap = 4 / 5 / 6 lần (Dễ / Vừa / Khó) xen ném rổ (bot đứng chờ – ngoài phạm vi).
+cases:
+  - case: dap-cao-de-h7
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=0
+    hat: 7
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2
+  - case: dap-cao-de-h11
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=0
+    hat: 11
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2
+  - case: dap-cao-de-h23
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=0
+    hat: 23
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2
+  - case: dap-cao-vua-h7
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=1
+    hat: 7
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2
+  - case: dap-cao-vua-h11
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=1
+    hat: 11
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2
+  - case: dap-cao-vua-h23
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=1
+    hat: 23
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2
+  - case: dap-cao-kho-h7
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=2
+    hat: 7
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2
+  - case: dap-cao-kho-h11
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=2
+    hat: 11
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2
+  - case: dap-cao-kho-h23
+    mo_ta: "Vung tay quá vai rồi đập – lượt không chuẩn (DB-CAO: app không ghi mã, chỉ nhắc ĐẬP NGANG HÔNG), gối vẫn chùng"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=2
+    hat: 23
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120, sai: { dapBong: dap_cao } }
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 3
+        ten: luot-khong-chuan
+      - ghi_nhan: { chu: "ĐẬP NGANG HÔNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-dap-ngang-hong
+      - ghi_nhan: { chu: "§ loi TRUOT-CAO", toi_da: 1 }
+        nhin_lai: 300
+        ten: ma-truot-cao
+      - ghi_nhan: { chu: "GỐI HƠI CHÙNG", toi_da: 1 }
+        nhin_lai: 300
+        ten: nhac-goi-chung
+      - dung_yen: 2

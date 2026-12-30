@@ -1,0 +1,285 @@
+# SIA-385 (30/12/2026) – bot đập bóng một tay (dapBong, tu-dung.json) cho lượt DẪN BÓNG của bóng rổ (vui/a4-bong-ro.js).
+# Bản dựng: siroby-app dev 2ae2c322 – SIROBY_DIST=dist/_bot (worktree .claude/worktrees/sia-385); cúi sát cổ chân chạy thêm trên bản trước SIA-374
+# (cef01d98 đảo ngược, dist/_bot_cu – tệp lam-quen-cu.yaml). Kết quả lượt đọc bằng sự kiện trò "§ …" (src/chay/mat.ts): "§ lan dan 1" = lượt dẫn bóng
+# được tính, kỹ thuật chuẩn · "§ lan dan 0" = tính nhưng KHÔNG chuẩn · "§ loi TRUOT-CAO" = app tính lỗi gối thẳng · "§ giup dan" = Robo giúp (bé không làm).
+# Lượt làm quen: 3 lần đập ở mọi mức. Vòng 1: dẫn bóng CH.dap = 4 / 5 / 6 lần (Dễ / Vừa / Khó) xen ném rổ (bot đứng chờ – ngoài phạm vi).
+cases:
+  - case: dung-mau-de-h7
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (4 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=0
+    hat: 7
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 4", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-4-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi
+  - case: dung-mau-de-h11
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (4 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=0
+    hat: 11
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 4", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-4-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi
+  - case: dung-mau-de-h23
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (4 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=0
+    hat: 23
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 4", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-4-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi
+  - case: dung-mau-vua-h7
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (5 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=1
+    hat: 7
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 5", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-5-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi
+  - case: dung-mau-vua-h11
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (5 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=1
+    hat: 11
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 5", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-5-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi
+  - case: dung-mau-vua-h23
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (5 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=1
+    hat: 23
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 5", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-5-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi
+  - case: dung-mau-kho-h7
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (6 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=2
+    hat: 7
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 6", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-6-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi
+  - case: dung-mau-kho-h11
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (6 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=2
+    hat: 11
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 6", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-6-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi
+  - case: dung-mau-kho-h23
+    mo_ta: "Dẫn bóng đúng mẫu – làm quen (3 lần) + lượt dẫn bóng đầu vòng 1 (6 lần) đều được tính chuẩn, không lỡ, không Robo giúp"
+    url: http://localhost:8790/vui/index.html?tro=bong-ro&muc=2
+    hat: 23
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 120 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: lam-quen-tinh-chuan
+      - nghi: 2
+      - tu_dong: { den_khi: "§ lan dan", toi_da: 150 }
+      - ghi_nhan: { chu: "§ lan dan 1", toi_da: 1 }
+        nhin_lai: 3
+        ten: vong1-tinh-chuan
+      - ghi_nhan: { chu: "§ nv dan 6", toi_da: 1 }
+        nhin_lai: 150
+        ten: vong1-can-6-lan
+      - ghi_nhan: { chu: "§ lan dan 0", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-luot-khong-chuan
+      - ghi_nhan: { chu: "§ hut dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-lo-cua
+      - ghi_nhan: { chu: "§ giup dan", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-robo-giup
+      - ghi_nhan: { chu: "§ loi", toi_da: 1 }
+        nhin_lai: 300
+        ten: co-ma-loi

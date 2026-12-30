@@ -77,6 +77,7 @@ Dùng cho `cho_chu`, `den_khi`, `ghi_nhan`, `goc_thoi_gian`, `tu_dong.den_khi`:
 - Chữ **đang hiện sẵn** lúc bước bắt đầu cũng tính (khớp ngay). Muốn "chữ mới xuất hiện sau bước này" thì đặt bước ngay sau hành động gây ra nó, hoặc dùng `nhin_lai` với khoảng đúng bằng quãng cần xét.
 - Màn giới thiệu (trước khi bấm CHƠI NGAY) có các chip tên động tác viết thường, như "Nhón gót" hay "Xoay cổ". Vì so khớp không phân biệt hoa thường, **đừng chờ tên động tác trước khi bấm CHƠI NGAY**. Sau khi bấm, màn giới thiệu ẩn đi và không còn khớp.
 - Bot **bỏ qua** chữ thuần số: số góc khớp `"165°"`, điểm `"1.240"`, đếm ngược `"3"`. Không chờ những chữ này được. Muốn bắt bộ đếm thì dùng dạng `"1/5"`.
+- **Sự kiện trò `"§ …"`** (khu vui chơi, bản dựng không máy chủ – `dist/_bot`; SIA-385): mỗi sự kiện app ghi vào `__vui.suKien` (bỏ số giây đầu) và mỗi mã lỗi kỹ thuật app vừa tính (`TT.demLoi` tăng) thành chữ bắt đầu bằng `§ `, coi là "đang thấy" trong 1,5 giây và nằm trong lịch sử cho `nhin_lai`. Vd. bóng rổ: `"§ nv dan 4"` (lượt dẫn bóng mới, cần 4 lần) · `"§ lan dan 1"` (lượt được tính, kỹ thuật chuẩn) · `"§ lan dan 0"` (tính nhưng không chuẩn) · `"§ hut dan"` (lỡ) · `"§ giup dan"` (Robo giúp – bé không làm) · `"§ loi TRUOT-CAO"`. Dùng cho `den_khi` (`tu_dong: { den_khi: "§ lan dan" }` = tới hết lượt) và `ghi_nhan` (`{ chu: "§ lan dan 0", toi_da: 1 }` + `nhin_lai`). Chỉ mã có trong bảng `LOI_TT` của app mới thành `§ loi …` (bóng rổ: `DB-CAO` không có – xét bằng chữ nhắc "ĐẬP NGANG HÔNG" + `"§ lan dan 0"`). Nhật ký ghi thêm dòng `SỰ KIỆN:` (nguyên văn, có giây của app) và `TRÒ:` (`__vui.trangThai().rieng` + `demLoi` mỗi khi đổi).
 
 ### Các lệnh
 
@@ -89,7 +90,7 @@ Dùng cho `cho_chu`, `den_khi`, `ghi_nhan`, `goc_thoi_gian`, `tu_dong.den_khi`:
 | `nghi` | `nghi: 5` | 5 giây. Bé trai **vẫn làm** việc đang làm |
 | `goc_thoi_gian` | `goc_thoi_gian: bay_gio` hoặc `<Chu>` | (chờ chữ rồi) đặt mốc timeline |
 | `ghi_nhan` | `ghi_nhan: <Chu>` · `ten` · `nhin_lai: N` | thấy chữ hoặc hết `toi_da`. **Không làm case lỗi**, ghi `thay: true/false` vào báo cáo. Có `nhin_lai: N` thì làm hai bước: (1) xét lịch sử N giây **trước** bước này, tính cả chữ chỉ thoáng hiện như "+10", "1/5" hay câu nhắc ngắn; nếu có thì `thay: true`, `luc` = lúc chữ xuất hiện lần đầu; (2) nếu chưa có thì chờ **thêm** tối đa `toi_da` giây (`toi_da: 1` = gần như chỉ nhìn lại) |
-| `tu_dong` | `tu_dong: { den_khi, toi_da (600), sai: {dt: kiểu}, bien_do: {dt: 0.6} }` | thấy `den_khi`. Bot tự đọc **tên động tác app đang hiện** (khớp nguyên văn tên app hiện, `npm run bot -- dong-tac`) rồi làm đúng động tác đó; tên app hiện mà bot chưa hỗ trợ thì bot giữ động tác trước. Giới hạn thời gian chỉ dùng `toi_da` của `tu_dong`; `toi_da` bên trong `den_khi` bị bỏ qua. Hết giờ mà có `den_khi` thì case dừng `het-gio` và các bước sau không chạy; không có `den_khi` thì chạy hết `toi_da` rồi đi tiếp |
+| `tu_dong` | `tu_dong: { den_khi, toi_da (600), sai: {dt: kiểu}, bien_do: {dt: 0.6} }` | thấy `den_khi`. Bot tự đọc **tên động tác app đang hiện** (khớp nguyên văn tên app hiện, `npm run bot -- dong-tac`) rồi làm đúng động tác đó; tên app hiện mà bot chưa hỗ trợ thì bot giữ động tác trước. Động tác có `luot` (bot tự dựng, vd. `dapBong` = lượt `dan` của bóng rổ) theo **trạng thái trò** thay cho chữ: app ở lượt đó (`trangThai().rieng.nv` bắt đầu `dan:`) thì làm, sang lượt khác thì về đứng chờ. Giới hạn thời gian chỉ dùng `toi_da` của `tu_dong`; `toi_da` bên trong `den_khi` bị bỏ qua. Hết giờ mà có `den_khi` thì case dừng `het-gio` và các bước sau không chạy; không có `den_khi` thì chạy hết `toi_da` rồi đi tiếp |
 
 Bước nào cũng nhận thêm `luc: <giây>`: chờ tới **mốc `goc_thoi_gian` gần nhất + luc** rồi mới chạy. Nếu đã quá mốc thì chạy ngay và ghi `TRỄ` vào nhật ký.
 
@@ -158,7 +159,7 @@ Bot làm **giống máy chơi của app** (`vui/2b-he-thong.js`, hàm `bot()`): 
 | **ngồi ghế** (`HT_DT.ngoi`: `coVom`, `xoeNgon`, `anNgonCai`, `nghiengCoChanNgoi`) | mẫu ngồi của app; ghế hiện dưới hông (mặt ghế ngay dưới khớp hông theo dáng mẫu, bàn chân trên sàn). Cổng vào: **đứng** (app đòi "Đứng thẳng lên") – từ lượt đầu thì ngồi chờ trên ghế giữa các lượt. `thoBung` (thở, chốt HT079) dùng mẫu đứng `thoTay` như mọi bài – bot đứng lên thở |
 | **bài sàn** (mẫu MAU3D `san`: nằm ngửa / sấp / nghiêng, quỳ, bốn điểm, plank, chống đẩy, tựa tường, đứng nhìn ngang) | camera nghiêng; vị trí khớp dựng bằng `sanKhop` **của app** với **tỉ lệ cơ thể bé trai** (app tự cân bằng điểm chạm – tay và mũi chân cùng chạm sàn), rồi đặt xương theo hướng từng đoạn như Siroby 3D của app. Chi phía xa máy bị thân **che thật**. Đồ vật đỡ như app vẽ: ghế / bục dưới điểm chạm có độ cao, hộp neo, **tường** trước bàn tay (`tuong`). Cổng vào: **quỳ (hoặc đứng nghiêng) giơ tay qua đầu** như máy chơi của app; giữa các lượt: dáng nghỉ `nghi` của thẻ (`namNgua`, `quyNgoi`, `bon`, `dung`). `bien_do: 0` = nằm / giữ im ở dáng đầu của động tác. Kiểu sai / `ben` chưa áp cho bài sàn |
 
-Kiểu sai có chủ đích và hiệu chỉnh theo cơ thể hiện chỉ có ở HT003:
+Kiểu sai có chủ đích và hiệu chỉnh theo cơ thể hiện chỉ có ở HT003 và `dapBong` (bóng rổ – mục dưới):
 
 | id | Tên app hiện | Kiểu sai / hiệu chỉnh |
 |---|---|---|
@@ -168,6 +169,22 @@ Kiểu sai có chủ đích và hiệu chỉnh theo cơ thể hiện chỉ có �
 | `nghiengLuon` | NGHIÊNG LƯỜN | hiệu chỉnh nghiêng thân ×1,15 |
 
 Muốn làm sai mà chưa có kiểu sai: dùng `bien_do` (0 = đứng im, 0,5–0,75 = làm nhỏ) hoặc `toc_do`.
+
+### Động tác bot tự dựng: đập bóng một tay – lượt DẪN BÓNG của bóng rổ (SIA-385)
+
+Một số trò khu vui chơi không dùng `HT_DT` / `MAU3D` mà có luật đếm riêng và hình 2D riêng – `lay-mau3d.ts` không trích được. Những động tác đó bot **tự dựng** bằng `cong-cu/dung-tu-dung.mjs` → `src/dong-tac/mau/tu-dung.json` (`tuDung: true` – `lay-mau3d.ts` giữ nguyên tệp này; **sửa tham số trong công cụ rồi chạy lại, đừng sửa JSON tay**). Khoá riêng: `tenKhac` (tên khác app hiện cho cùng lượt), `luot` (mã lượt trong trạng thái trò – `tu_dong` theo lượt, xem trên), `tro` (trò dùng động tác).
+
+| id | Lượt app | Bot làm | Kiểu sai (`kieu_sai` / `tu_dong.sai`) |
+|---|---|---|---|
+| `dapBong` | bóng rổ `bong-ro` – DẪN BÓNG / ĐẬP BÓNG ĐỀU TAY (`vui/a4-bong-ro.js` `VIEC.dan`, đếm ở `dapDo` + `xlDan`) | gối chùng (hông hạ ~0,2 thân, thân đổ trước nhẹ), tay phải (của bé) đập từ ngang ngực dưới (~0,25 thân dưới vai) xuống ~0,2 thân dưới hông, 2,3 lần / giây (xuống 35 % chu kỳ – như `veMauDan` của app), tay kia che bóng trước hông | `dung_thang`: đứng thẳng gối thẳng, tay kia buông → app tính lỗi `TRUOT-CAO`, nhắc "GỐI HƠI CHÙNG" · `dap_cao`: vung tay lên quá vai (0,3 thân trên vai) rồi đập, nhịp 0,62 s → app nhắc "ĐẬP NGANG HÔNG", lượt không chuẩn (mã `DB-CAO` app không ghi vào `demLoi`) · `cui_sat_chan`: ngồi xổm cúi, đập sát cổ chân (tay cách cổ chân ~0,2 thân – thấp hơn vạch sân như người thật SIA-374), nhịp 0,5 s |
+
+Đo bằng `cong-cu/soi/dap-bong.ts` (mở bóng rổ, làm một lượt dẫn bóng, ghi mọi khung mắt, tính lại `dapDo` y như app – v đỉnh, độ cao tay, gối, tay – cổ chân – rồi in kết quả của chính app: sự kiện, trạng thái lượt, `demLoi`, chữ nhắc, lỗi trang):
+
+```bash
+npx tsx cong-cu/soi/dap-bong.ts --phuc-vu <siroby-app>/dist/_bot/app [--muc 0|1|2] [--hat 7] [--kieu-sai dung_thang|dap_cao|cui_sat_chan] [--bien-do 0.75] [--viec vong]
+```
+
+Biên độ tay lớn hơn hình mẫu của app vì: (1) tay bé trai ngắn hơn tỉ lệ người giả của app – cổ tay trên ảnh chỉ đi ~0,75 biên độ mẫu; (2) vận tốc `v` của app là đạo hàm qua bộ lọc One Euro (dCut 1,2 Hz) – nhịp 2,3 lần / giây bị nén mạnh. Biên độ cổ tay bằng hình mẫu (~0,45 thân) chỉ cho v đỉnh 3,1 – 3,4 (ngưỡng > 3, 75 % hụt); bản hiện tại: v đỉnh 5,8 – 8,2 đúng mẫu, 4,1 – 5,8 ở 75 % (Dễ hạt 7).
 
 ### Đã kiểm chứng trên app: động tác đứng (26/11/2026)
 
@@ -269,6 +286,8 @@ npx tsx cong-cu/lay-mau3d.ts --phuc-vu <siroby-app>/dist/_bot/app
 # 3. xem đổi gì: git diff --stat src/dong-tac ; npm run bot -- kiem kich-ban
 # 4. trong siroby-app: BOT_FRONT_CAM=<bot-front-cam> node cong-cu/hieu-chuan-bot/kiem-bang.mjs --tat-ca
 ```
+
+Động tác bot tự dựng (`src/dong-tac/mau/tu-dung.json`, vd. `dapBong`) **không** được trích lại: app đổi luật / hình của lượt đó (vd. `vui/a4-bong-ro.js` `dapDo`, `xlDan`, `CH.dap`, `CH.goi`, `veMauDan`) thì sửa tham số trong `cong-cu/dung-tu-dung.mjs`, chạy `node cong-cu/dung-tu-dung.mjs` rồi đo lại bằng `cong-cu/soi/dap-bong.ts`.
 
 Công cụ lấy danh sách ngay trong trang (`HT_DT`, `MAU3D` là biến toàn cục, nạp đủ ở mọi trò; mặc định mở HT003), in số động tác mỗi nhóm, danh sách chưa hỗ trợ và **tên trùng** (hai id cùng tên app hiện mà khác mẫu – `tu_dong` chọn theo thẻ bài của trò). Thẻ bài đọc từ bản dựng (`vui/tro/ht*.js`), hàm dựng dáng sàn lấy nguyên văn trong trang (`fn.toString()`), nên app đổi luật dựng dáng sàn thì chỉ cần trích lại. Động tác mới cùng kiểu đã hỗ trợ thì tự có; kiểu mới thì nằm ở "kiểu động tác thư viện bot chưa hiểu".
 

@@ -47,7 +47,8 @@ export const troCuaUrl = (url: string) => { try { return new URL(url).searchPara
  *  chọn id có trong thẻ bài của trò đang chơi; trò không rõ / không có id nào trong thẻ thì lấy id đầu */
 export function banDoTen(bo: BoMau, tro?: string | null): Map<string, string> {
   const theo = new Map<string, string[]>();
-  for (const [id, d] of Object.entries<any>(bo.dongTac)) theo.set(d.ten, [...(theo.get(d.ten) ?? []), id]);
+  // tenKhac: động tác bot tự dựng (tu-dung.json) – lượt của trò có thể hiện tên khác (vd. bóng rổ: thẻ "DẪN BÓNG" + lời nhắc "ĐẬP BÓNG ĐỀU TAY")
+  for (const [id, d] of Object.entries<any>(bo.dongTac)) for (const ten of [d.ten, ...(d.tenKhac ?? [])]) theo.set(ten, [...(theo.get(ten) ?? []), id]);
   const the = tro ? docTro()[tro] : undefined, m = new Map<string, string>();
   for (const [ten, ds] of theo) m.set(ten, (the && ds.find(id => the.dongTac.includes(id))) ?? ds[0]);
   return m;
