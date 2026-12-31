@@ -186,6 +186,24 @@ npx tsx cong-cu/soi/dap-bong.ts --phuc-vu <siroby-app>/dist/_bot/app [--muc 0|1|
 
 Biên độ tay lớn hơn hình mẫu của app vì: (1) tay bé trai ngắn hơn tỉ lệ người giả của app – cổ tay trên ảnh chỉ đi ~0,75 biên độ mẫu; (2) vận tốc `v` của app là đạo hàm qua bộ lọc One Euro (dCut 1,2 Hz) – nhịp 2,3 lần / giây bị nén mạnh. Biên độ cổ tay bằng hình mẫu (~0,45 thân) chỉ cho v đỉnh 3,1 – 3,4 (ngưỡng > 3, 75 % hụt); bản hiện tại: v đỉnh 5,8 – 8,2 đúng mẫu, 4,1 – 5,8 ở 75 % (Dễ hạt 7).
 
+### Đã kiểm chứng: đập bóng – bóng rổ (SIA-385, 30 – 31/12/2026)
+
+siroby-app `dev` 2ae2c322 (`dist/_bot`), nền `phong`, Dễ / Vừa / Khó × hạt 7 / 11 / 23 – mỗi ô 9 ca. Kịch bản: `kich-ban/siroby/2026-12-30-SIA-385/` (bản trước SIA-374: `ban-cu/`, dựng từ dev với cef01d98 đảo ngược). Kết quả đọc bằng sự kiện trò `"§ …"`. 11 ca của lượt đầu hỏng vì máy gập nắp ngủ (không phải app) – chạy lại 31/12 (`ket-qua/2026-12-31-SIA-385-chay-lai`).
+
+| Ca | Lượt | Kết quả app | Đạt |
+|---|---|---|---|
+| đúng mẫu | làm quen 3 lần + vòng 1 (4 / 5 / 6 lần) | cả hai lượt `lan dan 1` (tính, kỹ thuật chuẩn) · 0 lỡ · 0 Robo giúp · 0 mã lỗi | 9/9 |
+| `bien_do` 0,75 | như trên | như đúng mẫu | 9/9 |
+| `bien_do` 0 (đứng im) | làm quen | không lượt nào được tính – `giup dan` (Robo giúp) | 9/9 |
+| `dung_thang` | làm quen | `lan dan 0` · `loi TRUOT-CAO` · nhắc "GỐI HƠI CHÙNG" (không nhắc "ĐẬP NGANG HÔNG") | 9/9 |
+| `dap_cao` | làm quen | `lan dan 0` · nhắc "ĐẬP NGANG HÔNG" (không TRUOT-CAO, không "GỐI HƠI CHÙNG") | 9/9 |
+| `cui_sat_chan` | làm quen | `lan dan 1` · **0 lỗi trang** | 9/9 |
+| `cui_sat_chan` – bản trước SIA-374 | làm quen (Dễ, 3 hạt) | 31 / 35 / 40 lỗi trang "Failed to execute 'ellipse' … radius … is negative" (lượt vẫn tính) – đúng lỗi người thật gặp (SIA-374: ≥ 41 lỗi) | 3/3 |
+
+Bản dev: 0 lỗi trang ở cả 54 ca. Đo một lượt bằng `cong-cu/soi/dap-bong.ts` (Dễ, hạt 7): v đỉnh 5,8 – 8,2 đúng mẫu · 4,1 – 5,8 ở 75 % (ngưỡng > 3) · gối (qH) 0,16 / 0,12 ở 75 % (Dễ cần ≥ 0,035) · đứng thẳng qH 0,014 – 0,017 · đập cao: điểm cao nhất −0,14 / −0,09 (≤ −0,05 là quá vai) · cúi sát cổ chân: tay cách cổ chân 0,18 thân (< 0,4 = thấp hơn vạch sân).
+
+Đã biết: bé ngồi xổm cúi gập nhanh làm app ghi `vao nhay` (`congKiemNguoi`, vui/90 – thân trên ngắn đi > 20 % trong 0,2 giây, tưởng camera bắt nhầm người) – lượt vẫn tính, không phải lỗi bot.
+
 ### Đã kiểm chứng trên app: động tác đứng (26/11/2026)
 
 Bản dựng 2.51.2 (`dist/_bot`), mức Dễ, nền `phong`, hạt 7, phần LÀM QUEN (3 lần / động tác, giữ: 1 lần). Kịch bản: `kich-ban/siroby/2026-11-26-mo-rong-mau/`. Đọc bằng `cong-cu/hieu-chuan-bot/phan-tich.mjs` của siroby-app.
