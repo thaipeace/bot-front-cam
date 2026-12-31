@@ -1,4 +1,5 @@
-// KIỂU SAI có chủ đích – để thử app có nhắc / không đếm khi bé làm sai. Mỗi kiểu: sua(P) sửa dáng mẫu, hoặc mau = dùng mẫu khác.
+// KIỂU SAI có chủ đích – để thử app có nhắc / không đếm khi bé làm sai. Mỗi kiểu: sua(P) sửa dáng mẫu, hoặc mau = dùng mẫu khác
+// (nhip: giây / lần của mẫu khác đó, khi khác nhịp động tác – để so_lan đếm đúng).
 // Đối chiếu bộ nhận của siroby-app (vui/2a-dong-tac-5.js, vui/22-tu-the.js).
 export const KIEU_SAI = {
   xoayCo: {
@@ -12,6 +13,15 @@ export const KIEU_SAI = {
   xoayTay: {
     // vòng tay NHỎ dang ngang (mẫu xoay vai) thay vì vòng tay to → app không nên đếm (kiem-thu/xoay-vong-tay-mau.mjs)
     vong_nho: { mo: 'vòng tay nhỏ dang ngang', mau: 'vongTay' },
+  },
+  // ĐẬP BÓNG MỘT TAY (SIA-385, động tác bot tự dựng – cong-cu/dung-tu-dung.mjs) – bóng rổ vui/a4-bong-ro.js xlDan / ketDan
+  dapBong: {
+    // gối thẳng (hông không hạ) → mỗi lần đập thiếu CH.goi → "GỐI HƠI CHÙNG", hết lượt lỗi TRUOT-CAO
+    dung_thang: { mo: 'đứng thẳng, gối thẳng', mau: 'dapBongThang' },
+    // tay vung lên quá vai giữa hai lần đập → "ĐẬP NGANG HÔNG", lỗi DB-CAO
+    dap_cao: { mo: 'vung tay quá vai rồi đập', mau: 'dapBongCao', nhip: 0.62 },
+    // SIA-374: ngồi xổm cúi, đập sát cổ chân – tay thấp hơn vạch sân (bản trước cef01d98 vẽ bóng đổ bán kính âm → IndexSizeError)
+    cui_sat_chan: { mo: 'ngồi xổm cúi, đập sát cổ chân', mau: 'dapBongXom', nhip: 0.5 },
   },
 };
 

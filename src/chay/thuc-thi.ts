@@ -81,7 +81,7 @@ export async function chayCase(c: Case, o: TuyChonChay): Promise<KetQuaCase> {
       quayVideo: o.quayVideo ? (fs.mkdirSync(thuMuc, { recursive: true }), thuMuc) : undefined });
     kq.videoTu = +giay().toFixed(1);     // tab app (và video của nó) vừa mở xong
     p.app.on('pageerror', e => log('LỖI TRANG APP: ' + e.message));
-    mat = new Mat(p.app, moi => log('CHỮ MỚI: ' + moi.join(' | '))).batDau();
+    mat = new Mat(p.app, moi => log('CHỮ MỚI: ' + moi.join(' | ')), (loai, s) => log(`${loai}: ${s}`)).batDau();
     log(`MỞ ${c.url} · hạt ${c.hat}`);
 
     for (const [i, b] of c.buoc.entries()){
@@ -121,6 +121,11 @@ export async function chayCase(c: Case, o: TuyChonChay): Promise<KetQuaCase> {
           const td = b.tu_dong, het = Date.now() + td.toi_da * 1000;
           let dang = '';
           const nen = new Set<string>();   // tên động tác hiện lúc CỔNG VÀO (tên bài trùng tên động tác, vd. "BƯỚC CHÉO" của ht008) – không phải lượt
+          // động tác có `luot` (tu-dung.json – vd. dapBong = lượt "dan" của bóng rổ): theo TRẠNG THÁI TRÒ của app (mat.troNv), không theo chữ – tên lượt
+          // chỉ hiện ~1 giây đầu lượt, và trò xen lượt này với việc bot chưa làm (ném rổ, phòng thủ…): app ở lượt đó thì làm, hết lượt thì đứng chờ
+          const tro = troCuaUrl(c.url);
+          const theoLuot = Object.entries(MAU.dongTac).filter(([, d]: [string, any]) => d.luot && (!tro || !d.tro || d.tro.includes(tro))).map(([id, d]: [string, any]) => [id, String(d.luot)] as const);
+          const luotCua = (id: string) => (MAU.dongTac[id] as any)?.luot as string | undefined;
           for (;;){
             if (td.den_khi && mat.thay(td.den_khi)){ log(`THẤY "${td.den_khi.chu}" – hết tự động`); break; }
             if (Date.now() > het){ if (td.den_khi) throw new HetGio(`tự động: không thấy "${td.den_khi.chu}" sau ${td.toi_da} giây`); break; }
@@ -132,9 +137,16 @@ export async function chayCase(c: Case, o: TuyChonChay): Promise<KetQuaCase> {
               await ngu(100); continue;
             }
             if (ten.length > 1) ten = ten.filter(x => !nen.has(x));
+            const nv = mat.troNv;
+            if (nv !== null){   // trang có trạng thái trò: động tác theo lượt chỉ bật / tắt theo lượt
+              ten = ten.filter(x => !luotCua(x));
+              const l = theoLuot.find(([, m]) => nv.startsWith(m + ':'));
+              if (l) ten = [l[0]];
+              else if (dang && luotCua(dang)){ log(`TỰ ĐỘNG: hết lượt "${luotCua(dang)}" (${nv}) – đứng chờ`); dang = ''; await dungLam(); }
+            }
             if (ten.length === 1 && ten[0] !== dang){
               dang = ten[0];
-              log(`TỰ ĐỘNG → ${dang}`);
+              log(`TỰ ĐỘNG → ${dang}${luotCua(dang) ? ` (lượt ${nv})` : ''}`);
               await lam({ dongTac: dang, kieuSai: td.sai?.[dang], bienDo: td.bien_do?.[dang] });
             }
             await ngu(100);

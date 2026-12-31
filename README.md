@@ -50,7 +50,7 @@ src/
   trinh-duyet/           mở Chrome (Playwright), thay camera của app, tự phục vụ dist/app
   mat/mat.init.js        mắt trong trang app: chữ DOM + chữ vẽ lên canvas
   san-khau/              trang sân khấu: three.js, nền và ánh sáng webcam, chặn người thật trong nền, hậu kỳ giống webcam, phát WebRTC
-  dong-tac/              mẫu MAU3D trích từ app (mau/*.json theo nhóm, chua-ho-tro.json), retarget lên bé trai, thư viện động tác, kiểu sai, hiệu chỉnh
+  dong-tac/              mẫu MAU3D trích từ app (mau/*.json theo nhóm, chua-ho-tro.json) + động tác bot tự dựng cho trò không có MAU3D (mau/tu-dung.json – sinh bằng cong-cu/dung-tu-dung.mjs), retarget lên bé trai, thư viện động tác, kiểu sai, hiệu chỉnh
   bao-cao/nen-video.ts   nén video bằng chứng (ffmpeg của Playwright)
 assets/                  bé trai (GLB), mô hình tìm người (MediaPipe)
 cong-cu/                 dựng nhân vật (Blender + MPFB2), trích mẫu từ app, công cụ dò lỗi (soi/)
@@ -60,6 +60,6 @@ kich-ban/siroby/         kịch bản Claude bên siroby-app viết theo từng 
 
 ## Giới hạn hiện tại
 
-- Làm được 332/343 động tác HT_DT: đứng, **ngồi ghế** (ghế tự hiện), **bài sàn / camera nghiêng** (máy thấp ngang hông; nằm, quỳ, chống tay, tựa tường) – `npm run bot -- dong-tac`. Chưa làm: bóng ảo, dừng theo lệnh, theo hướng Siroby chỉ (`src/dong-tac/chua-ho-tro.json`). App đổi mẫu thì trích lại: [docs/KICH-BAN.md](docs/KICH-BAN.md) mục 4.
+- Làm được 332/343 động tác HT_DT: đứng, **ngồi ghế** (ghế tự hiện), **bài sàn / camera nghiêng** (máy thấp ngang hông; nằm, quỳ, chống tay, tựa tường) – `npm run bot -- dong-tac`. Ngoài HT_DT: **đập bóng một tay** – lượt DẪN BÓNG của bóng rổ (`dapBong`, SIA-385). Chưa làm: bóng ảo, dừng theo lệnh, theo hướng Siroby chỉ (`src/dong-tac/chua-ho-tro.json`). App đổi mẫu thì trích lại: [docs/KICH-BAN.md](docs/KICH-BAN.md) mục 4.
 - Đầu bé trai không vượt tầm cổ người thật (nghiêng 35°, xoay 70°, cúi 45°, ngửa 40° – `GIOI_HAN_CO`). XOAY CỔ nghiêng đúng mẫu 28° của app, được app đếm. Chi tiết ở [docs/KICH-BAN.md](docs/KICH-BAN.md) mục "Đã biết".
 - Đã chạy thật trên macOS (Apple Silicon). Windows: mã đã rà để chạy được nhưng **chưa chạy thử trên máy Windows thật**.

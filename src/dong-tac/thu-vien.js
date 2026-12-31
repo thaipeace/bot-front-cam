@@ -79,7 +79,7 @@ export function taoThuVien(MAU, { hat = 7 } = {}){
     soDongTac++;
     // người thật không đều tuyệt đối: ±8 % – trừ động tác giữ (giây giữ app đếm theo đồng hồ, làm nhanh hơn thì hụt giây)
     const toc = (o.tocDo ?? 1) * (giu ? 1 : 1 + 0.08 * (2 * ngauNhien(soDongTac, hat) - 1));
-    const moiLan = giu ? chu : (dt.nhip || chu) * (dt.moiLan || 1);
+    const moiLan = giu ? chu : ((sai && sai.nhip) || dt.nhip || chu) * (dt.moiLan || 1);   // kiểu sai dùng mẫu khác nhịp (sai.nhip) – so_lan theo nhịp đó
     // chuẩn bị: đứng yên ở dáng đầu của động tác ~1,5 giây như người thật (0,35 giây đầu là hoà từ động tác trước) trước khi bắt đầu
     // (app lấy MỐC ĐỨNG khi đứng yên ≥ 0,3 giây – vd. nhón gót so độ cao với mốc này; làm liền không nghỉ thì mốc cũ, không đếm)
     const chuanBi = o.chuanBi ?? 1.5;
