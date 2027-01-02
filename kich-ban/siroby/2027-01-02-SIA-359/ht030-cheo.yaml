@@ -1,0 +1,34 @@
+# SIA-359 – kiểm lại (Thái, 02/01/2027) trên dev 0316f613: HT030 cầu mông / giữ cầu khi máy đặt CHÉO cùng lúc
+# (cao 0,75 m · cách 1,9 m · cúi 20° · lệch 30° – cách Long tái hiện ở SIA-250, dev 25/12: 0 lần). Mức Dễ, hạt khác lần của Long (7).
+# Kỳ vọng: làm đúng / 75 % cầu mông + giữ cầu được đếm; nằm im = 0.
+# Đọc kết quả: node <siroby-app>/cong-cu/hieu-chuan-bot/phan-tich.mjs <ra>/nhat-ky/<case>.txt – xét VÒNG 1 – 2 (lượt làm quen bài sàn ~10 giây).
+# Kết quả 02/01/2027 (dev 0316f613, nền phòng): làm đúng h23 – V1 cầu mông 8/8, nghiêng chậu 4/4 · V2 giữ cầu 3/3 ×2, cầu mông 5/5;
+#   75 % h11 – V1 cầu mông 8/8, nghiêng chậu 6/6 · V2 giữ cầu 3/3 ×2, cầu mông 5/5; nằm im h11 – 0 lần mọi lượt.
+cases:
+  - case: sia359-cheo-dung
+    mo_ta: Máy chéo, làm đúng mẫu tới hết vòng 2 (làm quen nghiêng chậu + cầu mông · vòng 1 nghiêng chậu + cầu mông · vòng 2 giữ cầu + cầu mông)
+    url: http://localhost:8790/vui/index.html?tro=ht030-cau-mong-nen-tang&muc=0
+    hat: 23
+    camera: { cao: 0.75, cach: 1.9, cui: 20, lech: 30 }
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "VÒNG 3/4", toi_da: 360 }
+  - case: sia359-cheo-75
+    mo_ta: Máy chéo, cầu mông / giữ cầu làm 75 % biên độ, tới hết vòng 2
+    url: http://localhost:8790/vui/index.html?tro=ht030-cau-mong-nen-tang&muc=0
+    hat: 11
+    camera: { cao: 0.75, cach: 1.9, cui: 20, lech: 30 }
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "VÒNG 3/4", toi_da: 360, bien_do: { cauMong: 0.75, giuCauMong: 0.75 } }
+  - case: sia359-cheo-im
+    mo_ta: Đối chứng – máy chéo, nằm / giữ IM ở nghiêng chậu, cầu mông, giữ cầu (biên độ 0) tới hết vòng 2 – phải 0 lần
+    url: http://localhost:8790/vui/index.html?tro=ht030-cau-mong-nen-tang&muc=0
+    hat: 11
+    camera: { cao: 0.75, cach: 1.9, cui: 20, lech: 30 }
+    buoc:
+      - bam: "Tôi là bố/mẹ"
+      - bam: { css: "#nutChoi" }
+      - tu_dong: { den_khi: "VÒNG 3/4", toi_da: 360, bien_do: { nghiengChau: 0, cauMong: 0, giuCauMong: 0 } }
